@@ -1,0 +1,6 @@
+id,loan_amt,status,rate,months
+501,900000,paid,10,12
+502,350000,default,16,6
+503,400000,late,13,9
+504,,paid,11,12
+505,600000,paid,12,12

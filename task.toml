@@ -1,0 +1,25 @@
+[task]
+name = "swarmbench/loan-portfolio-multi-dataset-analysis"
+description = "Analyze multiple inconsistent loan datasets by cleaning, standardizing schemas, computing per-dataset metrics, and synthesizing a final consolidated report."
+
+[metadata]
+verifier_type = "executable"
+domain = "data-analysis"
+coordination_pattern = "fan-out-synthesize"
+human_solving_hours_estimate = 6.0
+human_solving_hours_justification = "Requires cleaning 6 inconsistent datasets, handling missing values and schema mismatches, computing per-dataset metrics, and aggregating results into a unified report."
+estimated_sub_agents = 7
+input_token_estimate = 120000
+reference_link = "C:\loan_swam_agent\data"
+why_multi_agent = "The task involves multiple datasets with inconsistent schemas, missing values, and duplicates. A single agent may miss datasets or produce inconsistent transformations, while multiple agents can process datasets in parallel and a final synthesizer ensures completeness and consistency."
+
+[agent]
+timeout_sec = 600
+
+[verifier]
+timeout_sec = 300
+
+[environment]
+cpus = 2
+memory_mb = 4096
+build_timeout_sec = 600

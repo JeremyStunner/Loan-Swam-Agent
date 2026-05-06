@@ -1,0 +1,6 @@
+cust_id,amount,status,rate,tenure
+201,700000,paid,11,12
+202,250000,default,16,6
+203,400000,late,,9
+204,350000,paid,12,12
+205,,paid,10,10

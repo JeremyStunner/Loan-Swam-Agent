@@ -1,0 +1,6 @@
+customer_id,loan_amount,repayment_status,interest_rate,tenure_months
+401,800000,paid,10,12
+402,300000,default,15,6
+403,NaN,late,14,10
+404,450000,paid,12,12
+405,450000,paid,12,12

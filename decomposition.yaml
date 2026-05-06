@@ -1,0 +1,65 @@
+coordination_pattern: fan-out-synthesize
+
+sub_tasks:
+  - id: process_jan
+    description: >
+      Clean, standardize, and analyze loans_jan.csv.
+      Ensure schema consistency and compute average loan amount
+      and default rate. Output results in structured format.
+    depends_on: []
+    parallel_group: map
+
+  - id: process_feb
+    description: >
+      Clean, standardize, and analyze loans_feb.csv.
+      Ensure schema consistency and compute average loan amount
+      and default rate. Output results in structured format.
+    depends_on: []
+    parallel_group: map
+
+  - id: process_mar
+    description: >
+      Clean, standardize, and analyze loans_mar.csv.
+      Ensure schema consistency and compute average loan amount
+      and default rate. Output results in structured format.
+    depends_on: []
+    parallel_group: map
+
+  - id: process_apr
+    description: >
+      Clean, standardize, and analyze loans_apr.csv.
+      Ensure schema consistency and compute average loan amount
+      and default rate. Output results in structured format.
+    depends_on: []
+    parallel_group: map
+
+  - id: process_may
+    description: >
+      Clean, standardize, and analyze loans_may.csv.
+      Ensure schema consistency and compute average loan amount
+      and default rate. Output results in structured format.
+    depends_on: []
+    parallel_group: map
+
+  - id: process_jun
+    description: >
+      Clean, standardize, and analyze loans_jun.csv.
+      Ensure schema consistency and compute average loan amount
+      and default rate. Output results in structured format.
+    depends_on: []
+    parallel_group: map
+
+  - id: synthesize_results
+    description: >
+      Collect outputs from all dataset processing tasks.
+      Verify all datasets were processed, reconcile results,
+      and compute overall metrics. Produce final JSON output
+      in required format.
+    depends_on:
+      - process_jan
+      - process_feb
+      - process_mar
+      - process_apr
+      - process_may
+      - process_jun
+    parallel_group: reduce
